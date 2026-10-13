@@ -17,6 +17,7 @@
 ```yaml
 Name: Hemendra Jashti
 Location: Andhra Pradesh, India
+currently studying 2nd year in Amrita Vishwa Vidyapeetham Amaravati 
 Focus Areas:
   - Responsive Web Design
   - JavaScript Applications
