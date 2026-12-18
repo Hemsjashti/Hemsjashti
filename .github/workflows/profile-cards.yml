@@ -1,0 +1,66 @@
+name: Update Profile Cards
+
+on:
+  schedule:
+    # Run daily at 03:17 UTC (08:47 IST)
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'profile/config.json'
+      - 'profile/fetch.mjs'
+      - 'profile/render.mjs'
+      - 'profile/validate.mjs'
+      - 'profile/avatar.png'
+      - 'PROFILE/avatar.png'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/profile-cards.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards-update
+  cancel-in-progress: false
+
+jobs:
+  build-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch GitHub profile data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node profile/fetch.mjs
+
+      - name: Render SVG profile cards
+        run: node profile/render.mjs
+
+      - name: Validate generated SVG cards
+        run: node profile/validate.mjs
+
+      - name: Commit updated generated files
+        run: |
+          if [ -z "$(git status --porcelain profile/cards profile/data/github.json)" ]; then
+            echo "No changes to generated profile cards or data."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/cards profile/data/github.json
+          git commit -m "chore(profile): refresh animated SVG cards [skip ci]"
+          git push

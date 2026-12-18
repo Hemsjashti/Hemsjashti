@@ -1,0 +1,207 @@
+{
+  "profile": {
+    "githubUsername": "Hemsjashti",
+    "shortName": "HEMENDRA",
+    "fullName": "Hemendra Jashti",
+    "headline": "BUILDING, LEARNING, CREATING.",
+    "role": "Front-End Developer | UI Enthusiast | Java Full Stack Learner",
+    "subRole": "2nd Year CSE Student · Amrita Vishwa Vidyapeetham, Amaravati",
+    "location": "Amaravati, Andhra Pradesh, India",
+    "avatar": "profile/avatar.png",
+    "avatarCrop": {
+      "leftRatio": 0.27,
+      "topRatio": 0.11,
+      "widthRatio": 0.45,
+      "heightRatio": 0.45
+    },
+    "avatarGridSize": 40,
+    "email": "hemsjashti1902@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/hemendra-jashti-1b1b75392",
+    "instagram": "https://www.instagram.com/hemsjashti/",
+    "github": "https://github.com/Hemsjashti",
+    "status": "open to learning & collaboration"
+  },
+  "theme": {
+    "light": {
+      "bg": "#FBF3EC",
+      "surface": "#F4E7DC",
+      "tile": "#F7ECE3",
+      "border": "#EAD3CC",
+      "borderStrong": "#D8B8AE",
+      "primary": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "muted": "#9B7E79",
+      "accent": "#B8293D",
+      "accentDark": "#8B1B2B",
+      "accentSoft": "#EED8D2",
+      "contrib": ["#EFE2D8", "#E6B6B4", "#D47D80", "#BC434C", "#8F1824"],
+      "avatarShades": [
+        "#FBF3EC",
+        "#EED8D1",
+        "#DFB0AA",
+        "#C97C7A",
+        "#AC484E",
+        "#7D222C",
+        "#290D10"
+      ],
+      "langPalette": ["#B8293D", "#8B1B2B", "#D15E68", "#5E3C3B", "#C88C84", "#7A5E5A"]
+    },
+    "dark": {
+      "bg": "#140A0B",
+      "surface": "#1C0F11",
+      "tile": "#1A0D0F",
+      "border": "#2E1A1C",
+      "borderStrong": "#46282B",
+      "primary": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "muted": "#7F6662",
+      "accent": "#E04F5F",
+      "accentDark": "#B83545",
+      "accentSoft": "#2D1619",
+      "contrib": ["#221315", "#4E1D23", "#812B34", "#B83D4A", "#EB6573"],
+      "avatarShades": [
+        "#140A0B",
+        "#2B1417",
+        "#502127",
+        "#80313A",
+        "#B54954",
+        "#DC807F",
+        "#F7E5DD"
+      ],
+      "langPalette": ["#E04F5F", "#C46E75", "#F09098", "#8A4D53", "#D8A59E", "#A98F8B"]
+    }
+  },
+  "animation": {
+    "durationSeconds": 12
+  },
+  "about": {
+    "command": "git log --oneline --graph --decorate -n 4",
+    "branch": "main",
+    "commits": [
+      {
+        "message": "Building and improving modern web projects.",
+        "dateLabel": "Current",
+        "tag": "active",
+        "head": true
+      },
+      {
+        "message": "Learning Java full-stack development, JavaScript and data structures.",
+        "dateLabel": "In Progress",
+        "tag": "learning",
+        "head": false
+      },
+      {
+        "message": "Shipped an Apple-inspired responsive website clone and Python-based student portal.",
+        "dateLabel": "2026",
+        "tag": "shipped",
+        "head": false
+      },
+      {
+        "message": "Started my development journey in 2024.",
+        "dateLabel": "2024",
+        "tag": "init",
+        "head": false
+      }
+    ],
+    "notes": [
+      "focus: front-end engineering, responsive UI & Java full-stack fundamentals",
+      "base: Amrita Vishwa Vidyapeetham, Amaravati (CSE · Year 2)"
+    ]
+  },
+  "stack": {
+    "columns": 8,
+    "items": [
+      { "name": "HTML5", "icon": "html5", "level": "core" },
+      { "name": "CSS3", "icon": "css", "level": "core" },
+      { "name": "JavaScript", "icon": "javascript", "level": "core" },
+      { "name": "Java", "icon": "openjdk", "level": "learning" },
+      { "name": "Python", "icon": "python", "level": "core" },
+      { "name": "Git", "icon": "git", "level": "core" },
+      { "name": "GitHub", "icon": "github", "level": "core" },
+      { "name": "Responsive", "icon": "custom:responsive", "level": "core" },
+      { "name": "UI / UX", "icon": "custom:uiux", "level": "core" },
+      { "name": "DSA", "icon": "custom:dsa", "level": "learning" },
+      { "name": "React", "icon": "react", "level": "learning" },
+      { "name": "VS Code", "icon": "custom:vscode", "level": "tool" },
+      { "name": "Vercel", "icon": "vercel", "level": "tool" },
+      { "name": "Netlify", "icon": "netlify", "level": "tool" }
+    ]
+  },
+  "projects": [
+    {
+      "id": "apple-clone",
+      "repo": "apple-clone-website",
+      "title": "Apple Website Clone",
+      "url": "https://github.com/Hemsjashti/apple-clone-website",
+      "description": "A responsive Apple-inspired website featuring multiple product pages, category navigation, modern UI and a simple buying flow.",
+      "languageLabel": "HTML, CSS, JavaScript",
+      "tags": ["Frontend", "Responsive Design", "UI"]
+    },
+    {
+      "id": "student-portal",
+      "repo": "Student-Interaction-Portal",
+      "title": "Student Interaction Portal",
+      "url": "https://github.com/Hemsjashti/Student-Interaction-Portal",
+      "description": "A Python console-based student interaction system featuring authentication, profiles, feedback, admin dashboard, clubs, events and senior interaction.",
+      "languageLabel": "Python",
+      "tags": ["Python", "Student Portal", "Application"]
+    },
+    {
+      "id": "dsa-lab",
+      "repo": "DSA-Lab",
+      "title": "DSA Lab",
+      "url": "https://github.com/Hemsjashti/DSA-Lab",
+      "description": "A collection of Data Structures and Algorithms laboratory programs and implementations (Weeks 1–11).",
+      "languageLabel": "Python",
+      "tags": ["DSA", "Algorithms", "Learning"]
+    },
+    {
+      "id": "uid-lab",
+      "repo": "UID-LAB",
+      "title": "UID LAB",
+      "url": "https://github.com/Hemsjashti/UID-LAB",
+      "description": "User Interface Design laboratory programs and academic implementations covering practice sets and Weeks 1–12.",
+      "languageLabel": "HTML, CSS, JavaScript",
+      "tags": ["UI Design", "CSE", "Academic"]
+    }
+  ],
+  "socials": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "@Hemsjashti",
+      "meta": "code & repositories",
+      "url": "https://github.com/Hemsjashti",
+      "icon": "github"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "hemendra-jashti",
+      "meta": "connect & network",
+      "url": "https://www.linkedin.com/in/hemendra-jashti-1b1b75392",
+      "icon": "custom:linkedin"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "handle": "hemsjashti1902",
+      "meta": "gmail.com · say hello",
+      "url": "mailto:hemsjashti1902@gmail.com",
+      "icon": "gmail"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "handle": "@hemsjashti",
+      "meta": "updates & snapshots",
+      "url": "https://www.instagram.com/hemsjashti/",
+      "icon": "instagram"
+    }
+  ],
+  "footer": {
+    "prompt": "hemsjashti@github:~$",
+    "command": "echo \"HEMENDRA — BUILDING, LEARNING, CREATING.\"",
+    "output": "Crafted from squares, code, and curiosity. Open to learning, building, and collaborating."
+  }
+}

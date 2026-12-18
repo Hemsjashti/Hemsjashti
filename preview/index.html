@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HEMENDRA — GitHub Profile Preview</title>
+  <style>
+    :root {
+      --page-bg: #f6f8fa;
+      --gh-canvas: #ffffff;
+      --gh-border: #d0d7de;
+      --gh-text: #1f2328;
+      --gh-muted: #656d76;
+      --accent: #b8293d;
+      --bar-bg: #fbf3ec;
+      --bar-border: #ead3cc;
+      --chip-bg: #ffffff;
+    }
+    [data-theme="dark"] {
+      --page-bg: #010409;
+      --gh-canvas: #0d1117;
+      --gh-border: #30363d;
+      --gh-text: #e6edf3;
+      --gh-muted: #848d97;
+      --accent: #e04f5f;
+      --bar-bg: #140a0b;
+      --bar-border: #2e1a1c;
+      --chip-bg: #1c0f11;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--gh-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    header.toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--bar-border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button.btn {
+      appearance: none;
+      border: 1px solid var(--bar-border);
+      background: var(--chip-bg);
+      color: var(--gh-text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    button.btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fbf3ec;
+    }
+    main {
+      max-width: 1440px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+    .readme-shell {
+      max-width: 912px;
+      margin: 0 auto;
+      background: var(--gh-canvas);
+      border: 1px solid var(--gh-border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .readme-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--gh-border);
+      font-size: 12px;
+      color: var(--gh-muted);
+    }
+    .readme-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 12px;
+      width: 100%;
+    }
+    .row > a, .row > .slot {
+      display: block;
+      text-decoration: none;
+    }
+    .row.full > * { width: 100%; }
+    .row.halves > * { width: 49.2%; }
+    .row.quarters > * { width: 23.8%; }
+    .row img, .row object {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 980px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .card-meta {
+      background: var(--gh-canvas);
+      border: 1px solid var(--gh-border);
+      border-radius: 5px;
+      padding: 12px;
+    }
+    .card-meta-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--gh-muted);
+      margin-bottom: 8px;
+    }
+    .card-meta img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hidden { display: none !important; }
+    footer.meta {
+      max-width: 912px;
+      margin: 18px auto 0;
+      font-size: 11px;
+      color: var(--gh-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>HEMENDRA // GITHUB PROFILE PREVIEW</span>
+    </div>
+    <div class="controls">
+      <button class="btn active" id="btn-light">Light</button>
+      <button class="btn" id="btn-dark">Dark</button>
+      <button class="btn" id="btn-readme">README Layout</button>
+      <button class="btn" id="btn-compare">Side-by-Side</button>
+      <button class="btn" id="btn-gallery">All Cards Grid</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-readme"></section>
+    <section id="view-compare" class="hidden"></section>
+    <section id="view-gallery" class="hidden"></section>
+    <footer class="meta" id="footer-meta"></footer>
+  </main>
+
+  <script type="module">
+    const cfg = await fetch('/profile/config.json').then(r => r.json());
+    const data = await fetch('/profile/data/github.json').then(r => r.json());
+
+    let theme = 'light';
+    let view = 'readme';
+
+    const cardList = [
+      { id: 'header', size: '1280×420', span: 'full' },
+      { id: 'about', size: '1280×326', span: 'full' },
+      { id: 'stack', size: '1280×344', span: 'full' },
+      { id: 'stats', size: '630×270', span: 'half' },
+      { id: 'languages', size: '630×270', span: 'half' },
+      { id: 'activity', size: '1280×282', span: 'full' },
+      { id: 'projects-header', size: '1280×76', span: 'full' },
+      ...cfg.projects.map(p => ({ id: `project-${p.id}`, size: '630×236', span: 'half', href: p.url, title: p.title })),
+      ...cfg.socials.map(s => ({ id: `social-${s.id}`, size: '305×124', span: 'quarter', href: s.url, title: s.label })),
+      { id: 'footer', size: '1280×136', span: 'full' }
+    ];
+
+    function imgTag(id, mode, alt = id) {
+      return `<img src="/profile/cards/${id}-${mode}.svg" alt="${alt}" />`;
+    }
+
+    function readmeMarkup(mode) {
+      const p = cfg.projects;
+      const s = cfg.socials;
+      return `
+        <div class="readme-shell" style="${mode === 'dark' ? 'background:#0d1117;border-color:#30363d;' : 'background:#ffffff;border-color:#d0d7de;'}">
+          <div class="readme-header" style="${mode === 'dark' ? 'color:#848d97;border-color:#30363d;' : 'color:#656d76;border-color:#d0d7de;'}">
+            <span><strong>${cfg.profile.githubUsername}</strong> / README.md</span>
+            <span>${mode.toUpperCase()} THEME · 912px GitHub width</span>
+          </div>
+          <div class="readme-body">
+            <div class="row full"><a href="${cfg.profile.github}" target="_blank" rel="noreferrer">${imgTag('header', mode, 'Header')}</a></div>
+            <div class="row full"><div class="slot">${imgTag('about', mode, 'About Git Commit Timeline')}</div></div>
+            <div class="row full"><div class="slot">${imgTag('stack', mode, 'Tech Stack Matrix')}</div></div>
+            <div class="row halves">
+              <div class="slot">${imgTag('stats', mode, 'GitHub Stats')}</div>
+              <div class="slot">${imgTag('languages', mode, 'Languages')}</div>
+            </div>
+            <div class="row full"><div class="slot">${imgTag('activity', mode, 'Contribution Activity')}</div></div>
+            <div class="row full"><div class="slot">${imgTag('projects-header', mode, 'Projects Header')}</div></div>
+            <div class="row halves">
+              <a href="${p[0].url}" target="_blank" rel="noreferrer">${imgTag(`project-${p[0].id}`, mode, p[0].title)}</a>
+              <a href="${p[1].url}" target="_blank" rel="noreferrer">${imgTag(`project-${p[1].id}`, mode, p[1].title)}</a>
+            </div>
+            <div class="row halves">
+              <a href="${p[2].url}" target="_blank" rel="noreferrer">${imgTag(`project-${p[2].id}`, mode, p[2].title)}</a>
+              <a href="${p[3].url}" target="_blank" rel="noreferrer">${imgTag(`project-${p[3].id}`, mode, p[3].title)}</a>
+            </div>
+            <div class="row quarters">
+              ${s.map(x => `<a href="${x.url}" target="_blank" rel="noreferrer">${imgTag(`social-${x.id}`, mode, x.label)}</a>`).join('')}
+            </div>
+            <div class="row full"><div class="slot">${imgTag('footer', mode, 'Footer')}</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function galleryMarkup(mode) {
+      return `
+        <div class="gallery-grid">
+          ${cardList.map(c => `
+            <div class="card-meta">
+              <div class="card-meta-top">
+                <span><strong>${c.id}-${mode}.svg</strong></span>
+                <span>${c.size}</span>
+              </div>
+              ${imgTag(c.id, mode, c.id)}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function render() {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('btn-light').classList.toggle('active', view !== 'compare' && theme === 'light');
+      document.getElementById('btn-dark').classList.toggle('active', view !== 'compare' && theme === 'dark');
+      document.getElementById('btn-readme').classList.toggle('active', view === 'readme');
+      document.getElementById('btn-compare').classList.toggle('active', view === 'compare');
+      document.getElementById('btn-gallery').classList.toggle('active', view === 'gallery');
+
+      const vr = document.getElementById('view-readme');
+      const vc = document.getElementById('view-compare');
+      const vg = document.getElementById('view-gallery');
+      vr.classList.toggle('hidden', view !== 'readme');
+      vc.classList.toggle('hidden', view !== 'compare');
+      vg.classList.toggle('hidden', view !== 'gallery');
+
+      if (view === 'readme') vr.innerHTML = readmeMarkup(theme);
+      if (view === 'compare') vc.innerHTML = `<div class="compare-grid">${readmeMarkup('light')}${readmeMarkup('dark')}</div>`;
+      if (view === 'gallery') vg.innerHTML = galleryMarkup(theme);
+
+      document.getElementById('footer-meta').innerHTML = `
+        <span>Data source: <strong>${data.dataSource}</strong> (${data.isSample ? 'SAMPLE DATA' : 'LIVE'}) · Synced: ${(data.fetchedAt || '').slice(0, 19).replace('T', ' ')} UTC</span>
+        <span>${cardList.length * 2} SVGs · Repos: ${data.stats.publicRepos ?? '—'} · Stars: ${data.stats.stars ?? '—'} · Followers: ${data.stats.followers ?? '—'} · Contrib 1Y: ${data.stats.totalContributions ?? '—'}</span>
+      `;
+    }
+
+    document.getElementById('btn-light').onclick = () => { theme = 'light'; render(); };
+    document.getElementById('btn-dark').onclick = () => { theme = 'dark'; render(); };
+    document.getElementById('btn-readme').onclick = () => { view = 'readme'; render(); };
+    document.getElementById('btn-compare').onclick = () => { view = 'compare'; render(); };
+    document.getElementById('btn-gallery').onclick = () => { view = 'gallery'; render(); };
+    render();
+  </script>
+</body>
+</html>
