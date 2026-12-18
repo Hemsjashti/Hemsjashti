@@ -90,7 +90,7 @@
     <text x="38" y="24" font-size="11" font-weight="700" fill="#FBF3EC" letter-spacing="0.7">GITHUB STATS</text>
 
     <rect x="496" y="10" width="114" height="20" rx="2" fill="#140A0B" stroke="#46282B" stroke-width="1"/>
-    <text x="553" y="23.5" text-anchor="middle" font-size="9" font-weight="700" fill="#A98F8B" letter-spacing="0.6">LIVE · REST</text>
+    <text x="553" y="23.5" text-anchor="middle" font-size="9" font-weight="700" fill="#A98F8B" letter-spacing="0.6">LIVE · GRAPHQL</text>
 
     
       <g class="sq-cycle" style="--d:0.00s">
@@ -127,18 +127,18 @@
     
       <g class="sq-cycle" style="--d:0.40s">
         <rect x="222" y="152" width="186" height="82" rx="3" fill="#1A0D0F" stroke="#2E1A1C" stroke-width="1"/>
-        <rect x="234" y="164" width="6" height="6" rx="1" fill="#46282B"/>
+        <rect x="234" y="164" width="6" height="6" rx="1" fill="#E04F5F"/>
         <text x="246" y="170.5" font-size="9" fill="#7F6662" letter-spacing="0.5">COMMITS (1Y)</text>
-        <text x="234" y="204" font-size="26" font-weight="700" fill="#7F6662">—</text>
-        <text x="234" y="222" font-size="9.5" fill="#A98F8B">requires GITHUB_TOKEN</text>
+        <text x="234" y="204" font-size="26" font-weight="700" fill="#FBF3EC">40</text>
+        <text x="234" y="222" font-size="9.5" fill="#A98F8B">via GraphQL API</text>
       </g>
     
       <g class="sq-cycle" style="--d:0.50s">
         <rect x="420" y="152" width="186" height="82" rx="3" fill="#1A0D0F" stroke="#2E1A1C" stroke-width="1"/>
-        <rect x="432" y="164" width="6" height="6" rx="1" fill="#46282B"/>
+        <rect x="432" y="164" width="6" height="6" rx="1" fill="#E04F5F"/>
         <text x="444" y="170.5" font-size="9" fill="#7F6662" letter-spacing="0.5">PRs / ISSUES</text>
-        <text x="432" y="204" font-size="26" font-weight="700" fill="#7F6662">—</text>
-        <text x="432" y="222" font-size="9.5" fill="#A98F8B">requires GITHUB_TOKEN</text>
+        <text x="432" y="204" font-size="26" font-weight="700" fill="#FBF3EC">0 / 0</text>
+        <text x="432" y="222" font-size="9.5" fill="#A98F8B">last 12 months</text>
       </g>
     
 
