@@ -97,8 +97,8 @@
         <rect x="24" y="58" width="186" height="82" rx="3" fill="#F7ECE3" stroke="#EAD3CC" stroke-width="1"/>
         <rect x="36" y="70" width="6" height="6" rx="1" fill="#B8293D"/>
         <text x="48" y="76.5" font-size="9" fill="#9B7E79" letter-spacing="0.5">CONTRIBUTIONS (1Y)</text>
-        <text x="36" y="110" font-size="26" font-weight="700" fill="#1E0B0C">56</text>
-        <text x="36" y="128" font-size="9.5" fill="#7A5E5A">16 active days</text>
+        <text x="36" y="110" font-size="26" font-weight="700" fill="#1E0B0C">57</text>
+        <text x="36" y="128" font-size="9.5" fill="#7A5E5A">17 active days</text>
       </g>
     
       <g class="sq-cycle" style="--d:0.10s">
@@ -129,7 +129,7 @@
         <rect x="222" y="152" width="186" height="82" rx="3" fill="#F7ECE3" stroke="#EAD3CC" stroke-width="1"/>
         <rect x="234" y="164" width="6" height="6" rx="1" fill="#B8293D"/>
         <text x="246" y="170.5" font-size="9" fill="#9B7E79" letter-spacing="0.5">COMMITS (1Y)</text>
-        <text x="234" y="204" font-size="26" font-weight="700" fill="#1E0B0C">40</text>
+        <text x="234" y="204" font-size="26" font-weight="700" fill="#1E0B0C">41</text>
         <text x="234" y="222" font-size="9.5" fill="#7A5E5A">via GraphQL API</text>
       </g>
     
@@ -142,6 +142,6 @@
       </g>
     
 
-    <text x="24" y="250" font-size="9.5" fill="#9B7E79">SYNCED: 2026-12-18  ·  Missing values show — (never faked as 0)</text>
+    <text x="24" y="250" font-size="9.5" fill="#9B7E79">SYNCED: 2026-12-19  ·  Missing values show — (never faked as 0)</text>
   
 </svg>
