@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T11:17:13.113Z",
+  "fetchedAt": "2026-12-29T10:50:41.985Z",
   "dataSource": "graphql",
   "isSample": false,
   "username": "Hemsjashti",
@@ -60,7 +60,7 @@
   "calendar": {
     "totalContributions": 57,
     "startDate": "2025-12-28",
-    "endDate": "2026-12-28",
+    "endDate": "2026-12-29",
     "weeks": [
       [
         {
@@ -2362,6 +2362,12 @@
           "count": 0,
           "level": 0,
           "weekday": 1
+        },
+        {
+          "date": "2026-12-29",
+          "count": 0,
+          "level": 0,
+          "weekday": 2
         }
       ]
     ]
